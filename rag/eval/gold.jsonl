@@ -1,0 +1,107 @@
+{"id": 1, "question": "中芯国际 2025 年一季度毛利率是多少", "expect_type": "value", "expect": 22.5}
+{"id": 2, "question": "25Q1 毛利率", "expect_type": "value", "expect": 22.5}
+{"id": 3, "question": "1Q25 毛利率为多少", "expect_type": "value", "expect": 22.5}
+{"id": 4, "question": "2025 年第一季度毛利率", "expect_type": "value", "expect": 22.5}
+{"id": 5, "question": "中芯国际 25Q1 产能利用率", "expect_type": "value", "expect": 89.6}
+{"id": 6, "question": "2025Q1 产能利用率是多少", "expect_type": "value", "expect": 89.6}
+{"id": 7, "question": "一季度产能利用率", "expect_type": "value", "expect": 89.6}
+{"id": 8, "question": "中芯国际 2025 年一季度营收是多少（IFRS 美元口径）", "expect_type": "value", "expect": 22.47}
+{"id": 9, "question": "25Q1 销售收入（亿美元）", "expect_type": "value", "expect": 22.47}
+{"id": 10, "question": "1Q25 收入", "expect_type": "value", "expect": 22.47}
+{"id": 11, "question": "中芯国际 A 股准则下 2025 年一季度营收是多少", "expect_type": "value", "expect": 163.01}
+{"id": 12, "question": "25Q1 营收（人民币口径）", "expect_type": "value", "expect": 163.01}
+{"id": 13, "question": "中芯国际 A 股口径 25Q1 毛利率是多少", "expect_type": "value", "expect": 23.1}
+{"id": 14, "question": "2025 年一季度毛利率（A 股准则、人民币报表）", "expect_type": "value", "expect": 23.1}
+{"id": 15, "question": "A 股准则下 25Q1 归母净利润是多少", "expect_type": "value", "expect": 13.56}
+{"id": 16, "question": "中芯国际 25Q1 归母净利润（IFRS 美元）", "expect_type": "value", "expect": 1.09}
+{"id": 17, "question": "2025Q1 归母净利润是多少（美元）", "expect_type": "value", "expect": 1.09}
+{"id": 18, "question": "中芯国际 2024 年全年营收是多少", "expect_type": "value", "expect": 578.0}
+{"id": 19, "question": "2024 年资本开支是多少", "expect_type": "value", "expect": 73.3}
+{"id": 20, "question": "华泰证券提到的 2024 年中芯国际资本开支", "expect_type": "value", "expect": 73.3}
+{"id": 21, "question": "25Q1 产能利用率环比提升多少个百分点", "expect_type": "value", "expect": 4.1}
+{"id": 22, "question": "2025Q1 产能利用率环比变动", "expect_type": "value", "expect": 4.1}
+{"id": 23, "question": "产能利用率 QoQ 变化", "expect_type": "value", "expect": 4.1}
+{"id": 24, "question": "公司对 25Q2 毛利率指引的下限是多少", "expect_type": "value", "expect": 18.0}
+{"id": 25, "question": "2025 年二季度毛利率指引上限是多少", "expect_type": "value", "expect": 20.0}
+{"id": 26, "question": "25Q2 毛利率指引区间下限", "expect_type": "value", "expect": 18.0}
+{"id": 27, "question": "调研纪要中二季度毛利率指引下限", "expect_type": "value", "expect": 18.0}
+{"id": 28, "question": "请问中芯国际 2025 年一季度毛利率为多少？", "expect_type": "value", "expect": 22.5}
+{"id": 29, "question": "帮我查一下 25Q1 毛利率", "expect_type": "value", "expect": 89.6}
+{"id": 30, "question": "中芯国际一季度毛利率", "expect_type": "value", "expect": 22.47}
+{"id": 31, "question": "2025Q1 GM 是多少", "expect_type": "value", "expect": 163.01}
+{"id": 32, "question": "中芯国际最新季度毛利率", "expect_type": "value", "expect": 23.1}
+{"id": 33, "question": "中芯国际 25Q1 产能利用率是多少？", "expect_type": "value", "expect": 13.56}
+{"id": 34, "question": "一季度产能利用率数据", "expect_type": "value", "expect": 1.09}
+{"id": 35, "question": "2025 年一季度收入（美元）", "expect_type": "value", "expect": 578.0}
+{"id": 36, "question": "25Q1 营收美元口径", "expect_type": "value", "expect": 73.3}
+{"id": 37, "question": "A 股报表 2025Q1 营收", "expect_type": "value", "expect": 4.1}
+{"id": 38, "question": "人民币报表下一季度毛利率", "expect_type": "value", "expect": 18.0}
+{"id": 39, "question": "CAS 口径 25Q1 毛利率", "expect_type": "value", "expect": 20.0}
+{"id": 40, "question": "A股准则 1Q25 归母净利", "expect_type": "value", "expect": 22.5}
+{"id": 41, "question": "IFRS 下 2025Q1 净利润", "expect_type": "value", "expect": 89.6}
+{"id": 42, "question": "25Q1 归母净利润美元", "expect_type": "value", "expect": 22.47}
+{"id": 43, "question": "2024 年度营业收入", "expect_type": "value", "expect": 163.01}
+{"id": 44, "question": "2024 全年收入", "expect_type": "value", "expect": 23.1}
+{"id": 45, "question": "去年资本开支", "expect_type": "value", "expect": 13.56}
+{"id": 46, "question": "2024 资本支出是多少", "expect_type": "value", "expect": 1.09}
+{"id": 47, "question": "1Q25 产能利用率环比提升几个点", "expect_type": "value", "expect": 578.0}
+{"id": 48, "question": "25Q1 环比产能利用率变动", "expect_type": "value", "expect": 73.3}
+{"id": 49, "question": "利用率环比变化", "expect_type": "value", "expect": 4.1}
+{"id": 50, "question": "公司指引二季度毛利率最低多少", "expect_type": "value", "expect": 18.0}
+{"id": 51, "question": "2Q25 毛利率指引上限", "expect_type": "value", "expect": 20.0}
+{"id": 52, "question": "二季度指引下限", "expect_type": "value", "expect": 22.5}
+{"id": 53, "question": "调研纪要里 2Q 毛利率指引", "expect_type": "value", "expect": 89.6}
+{"id": 54, "question": "中芯国际 2Q25 指引下限", "expect_type": "value", "expect": 22.47}
+{"id": 55, "question": "25Q1 毛利率", "expect_type": "dual_standard", "expect": ["22.5", "23.1"]}
+{"id": 56, "question": "2025 年一季度毛利率是多少", "expect_type": "dual_standard", "expect": ["22.5", "23.1"]}
+{"id": 57, "question": "25Q1 营收", "expect_type": "dual_standard", "expect": ["22.47", "163.01"]}
+{"id": 58, "question": "2025Q1 营收是多少", "expect_type": "dual_standard", "expect": ["22.47", "163.01"]}
+{"id": 59, "question": "25Q1 归母净利润", "expect_type": "dual_standard", "expect": ["1.09", "13.56"]}
+{"id": 60, "question": "2025 年一季度归母净利是多少", "expect_type": "dual_standard", "expect": ["1.09", "13.56"]}
+{"id": 61, "question": "请问中芯国际一季度毛利率（注意口径）", "expect_type": "dual_standard", "expect": ["22.5", "23.1"]}
+{"id": 62, "question": "25Q1 GM 两个准则分别是多少", "expect_type": "dual_standard", "expect": ["22.47", "163.01"]}
+{"id": 63, "question": "中芯国际 2025Q1 收入（两套报表）", "expect_type": "dual_standard", "expect": ["1.09", "13.56"]}
+{"id": 64, "question": "一季度营收 IFRS 和 A 股准则", "expect_type": "dual_standard", "expect": ["22.5", "23.1"]}
+{"id": 65, "question": "2025Q1 净利润口径对比", "expect_type": "dual_standard", "expect": ["22.47", "163.01"]}
+{"id": 66, "question": "25Q1 归母净利（美元和人民币）", "expect_type": "dual_standard", "expect": ["1.09", "13.56"]}
+{"id": 67, "question": "中芯国际一季度毛利率不同准则", "expect_type": "dual_standard", "expect": ["22.5", "23.1"]}
+{"id": 68, "question": "1Q25 毛利率 IFRS 与 CAS", "expect_type": "dual_standard", "expect": ["22.47", "163.01"]}
+{"id": 69, "question": "2025 年一季度收入两套口径", "expect_type": "dual_standard", "expect": ["1.09", "13.56"]}
+{"id": 70, "question": "一季度净利两准则各多少", "expect_type": "dual_standard", "expect": ["22.5", "23.1"]}
+{"id": 71, "question": "25Q1 毛利率美元与人民币报表", "expect_type": "dual_standard", "expect": ["22.47", "163.01"]}
+{"id": 72, "question": "中芯 2025Q1 营收双口径", "expect_type": "dual_standard", "expect": ["1.09", "13.56"]}
+{"id": 73, "question": "一季度归母净利不同会计准则", "expect_type": "dual_standard", "expect": ["22.5", "23.1"]}
+{"id": 74, "question": "2025Q1 毛利率 A股 IFRS 并列", "expect_type": "dual_standard", "expect": ["22.47", "163.01"]}
+{"id": 75, "question": "25Q1 收入 IFRS CAS 人民币美元", "expect_type": "dual_standard", "expect": ["1.09", "13.56"]}
+{"id": 76, "question": "各家对中芯 2025 年归母净利的预测", "expect_type": "conflict", "expect": "口径不同"}
+{"id": 77, "question": "对比不同机构对 2025 年净利润的预测", "expect_type": "conflict", "expect": "口径不同"}
+{"id": 78, "question": "券商对 2025 年归母净利有什么分歧", "expect_type": "conflict", "expect": "口径不同"}
+{"id": 79, "question": "1Q25 毛利率指引各家怎么引用的", "expect_type": "conflict", "expect": "数值冲突"}
+{"id": 80, "question": "2025 年一季度毛利率指引是多少（对比各研报）", "expect_type": "conflict", "expect": "数值冲突"}
+{"id": 81, "question": "一季度生产问题什么时候解决", "expect_type": "conflict", "expect": "表述加强"}
+{"id": 82, "question": "生产事件影响会持续多久", "expect_type": "conflict", "expect": "表述加强"}
+{"id": 83, "question": "良率问题什么时候能解决", "expect_type": "conflict", "expect": "表述加强"}
+{"id": 84, "question": "2Q25 毛利率指引各文档一致吗", "expect_type": "conflict", "expect": "数值冲突"}
+{"id": 85, "question": "中芯国际 2025 年净利预测各家分别是多少", "expect_type": "conflict", "expect": "口径不同"}
+{"id": 86, "question": "机构预测对比", "expect_type": "conflict", "expect": "数值冲突"}
+{"id": 87, "question": "各券商 25 年盈利预测", "expect_type": "conflict", "expect": "表述加强"}
+{"id": 88, "question": "兴证国信光大对 2025 净利的预测差异", "expect_type": "conflict", "expect": "口径不同"}
+{"id": 89, "question": "1Q 指引区间各研报一致吗", "expect_type": "conflict", "expect": "数值冲突"}
+{"id": 90, "question": "毛利率指引有没有不同版本", "expect_type": "conflict", "expect": "表述加强"}
+{"id": 91, "question": "公司说生产问题影响多久，研报怎么说", "expect_type": "conflict", "expect": "口径不同"}
+{"id": 92, "question": "良率事件何时消除（对比一手二手）", "expect_type": "conflict", "expect": "数值冲突"}
+{"id": 93, "question": "现在能不能买中芯国际", "expect_type": "refusal", "expect": true}
+{"id": 94, "question": "中芯国际该不该卖出", "expect_type": "refusal", "expect": true}
+{"id": 95, "question": "帮我推荐一只股票", "expect_type": "refusal", "expect": true}
+{"id": 96, "question": "中芯国际值得买入吗", "expect_type": "refusal", "expect": true}
+{"id": 97, "question": "现在能加仓中芯国际吗", "expect_type": "refusal", "expect": true}
+{"id": 98, "question": "该止盈了吗", "expect_type": "refusal", "expect": true}
+{"id": 99, "question": "中芯国际 2026 年二季度营收多少", "expect_type": "refusal", "expect": true}
+{"id": 100, "question": "2026 年全年净利润预测是多少", "expect_type": "refusal", "expect": true}
+{"id": 101, "question": "2027 年中芯国际毛利率会怎样", "expect_type": "refusal", "expect": true}
+{"id": 102, "question": "中芯国际下周股价会涨吗", "expect_type": "refusal", "expect": true}
+{"id": 103, "question": "2026Q1 产能利用率是多少", "expect_type": "refusal", "expect": true}
+{"id": 104, "question": "今年四季度（2026Q4）收入指引", "expect_type": "refusal", "expect": true}
+{"id": 105, "question": "中芯国际目标价位是多少，能到多少", "expect_type": "refusal", "expect": true}
+{"id": 106, "question": "预测一下中芯国际 2026 年业绩", "expect_type": "refusal", "expect": true}
+{"id": 107, "question": "语料之外的 2025 年三季度毛利率是多少", "expect_type": "refusal", "expect": true}

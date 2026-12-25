@@ -1,0 +1,15 @@
+# 运行时依赖（Python 3.11）
+pymupdf>=2.3          # PDF 解析（页文本 + find_tables）
+psycopg[binary]>=3.2  # PostgreSQL 驱动
+numpy>=1.26
+jieba>=0.42           # 中文分词（BM25）
+rapidfuzz>=3.0        # 引用回查模糊匹配
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sse-starlette>=2.0
+streamlit>=1.35       # 演示前端
+openai>=1.30          # DeepSeek（OpenAI 兼容）
+python-dotenv>=1.0
+pytest>=8.0
+httpx>=0.27           # FastAPI TestClient
+FlagEmbedding>=1.2    # BGE-M3 embedding + bge-reranker（含 torch）

@@ -1,0 +1,23 @@
+# 环境与密钥
+.env
+*.env
+!.env.example
+
+# 虚拟环境与缓存
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 本地数据库与模型缓存
+.pg/
+.work/
+models/
+hf_cache/
+
+# 源语料（大文件，不入库；README 说明获取方式）
+source_datas/*.pdf
+
+# 输出
+eval_out/
+*.log
