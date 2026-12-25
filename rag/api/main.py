@@ -94,6 +94,12 @@ def build_default() -> FastAPI:
     return app
 
 
+# uvicorn 入口：模块级 app 实例（uvicorn rag.api.main:app --port 8000）。
+# 注意：导入时即组装真实依赖（PostgreSQL 需已启动且已建库）；
+# 数据库未就绪时的启动报错属预期，先执行 pg_ctl start 再运行本服务。
+# 实例化放在 _PgRetriever 类定义之后（见文件末尾）。
+
+
 class _PgRetriever:
     """检索适配器：hybrid_recall + 重排，供编排器调用。
 
@@ -137,3 +143,12 @@ class _PgRetriever:
             except Exception:
                 self._reranker = False
         return self._reranker or None
+
+
+# 模块级 uvicorn 入口（PEP 562 惰性导出）：uvicorn 取 rag.api.main:app 属性时
+# 才组装真实依赖（PostgreSQL 需已启动且已建库）。直接 import 本模块（如测试）
+# 不会触发数据库连接，避免无 PG 环境下测试失败。
+def __getattr__(name: str):
+    if name == "app":
+        return build_default()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
