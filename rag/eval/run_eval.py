@@ -22,12 +22,13 @@ def main():
     from rag.db import load_all
     from rag.answer.generate import Generator, DeepSeekLLM
     from rag.api.main import _PgRetriever
+    from rag.retrieve.hybrid import hybrid_recall
     from rag.orchestrator import Orchestrator
     from rag.ingest.seed_facts import DOC_DATES, DOC_TYPES
     from rag.eval.eval import evaluate
 
     facts, pages, chunk_store = load_all()
-    orch = Orchestrator(retriever=_PgRetriever(chunk_store, None),
+    orch = Orchestrator(retriever=_PgRetriever(chunk_store, hybrid_recall),
                         generator=Generator(llm=DeepSeekLLM()),
                         facts=facts, pages=pages,
                         doc_dates=DOC_DATES, doc_types=DOC_TYPES)

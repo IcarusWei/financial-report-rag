@@ -124,9 +124,22 @@ _TABLE_METRIC_MAP = [
 ]
 
 
+def _to_numeric(raw) -> float | None:
+    """表格单元格 → 数值：剥离 %、逗号、空格；非数值（如"N/A""—"）返回 None。"""
+    if raw in (None, ""):
+        return None
+    s = str(raw).replace(",", "").replace("，", "").strip()
+    if s.endswith("%") or s.endswith("％"):
+        s = s[:-1].strip()
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
 def fact_from_table_row(row: dict, doc_id: str, standard: str, currency: str,
                         doc_type: str = "research_note") -> dict:
-    """表格单元格行（继承表级单位）→ fact。value 去千分位转 numeric。"""
+    """表格单元格行（继承表级单位）→ fact。value 去千分位/百分号转 numeric。"""
     metric_cell = str(row.get("metric_cell", "")).strip()
     metric = metric_cell
     for pat, name in _TABLE_METRIC_MAP:
@@ -134,11 +147,11 @@ def fact_from_table_row(row: dict, doc_id: str, standard: str, currency: str,
             metric = name
             break
     raw_value = row.get("value")
-    value = float(str(raw_value).replace(",", "")) if raw_value not in (None, "") else None
+    value = _to_numeric(raw_value)
     return {"doc_id": doc_id, "page_no": row.get("page_no", 1), "metric": metric,
             "period": row.get("period", ""), "entity": "中芯国际",
             "standard": standard, "currency": currency, "value": value,
-            "unit": row.get("unit", ""), "quote": f"{metric_cell} {raw_value}",
+            "unit": row.get("unit") or "", "quote": f"{metric_cell} {raw_value}",
             "confidence": row.get("confidence", 1.0), "doc_type": doc_type}
 
 

@@ -18,6 +18,7 @@ hf_cache/
 # 源语料（大文件，不入库；README 说明获取方式）
 source_datas/*.pdf
 
-# 输出
-eval_out/
+# 输出（保留评测汇总报告作为验收证据）
+eval_out/*
+!eval_out/report.summary.json
 *.log

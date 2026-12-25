@@ -17,6 +17,8 @@ _METRIC_PATTERNS = [
     (re.compile(r"(?:平均售价|ASP)"), "ASP"),
     (re.compile(r"出货(?:量|金额)?|付运(?:量|金额)?"), "出货量"),
     (re.compile(r"资本(?:开|支)出?"), "资本开支"),
+    # 生产事件类（纪要一手表述 vs 券商二手表述，R7 表述加强的高频场景）
+    (re.compile(r"生产事件|良率|什么时候解决|何时解决|什么时候能解决|影响(?:会)?持续|影响多久|持续多久"), "生产事件影响"),
 ]
 
 # 越界意图：投资建议 / 买卖判断
@@ -37,9 +39,11 @@ def parse_intent(question: str) -> dict:
 
     # 1. 越界期间：语料截止 2025-05，之后期间一律拒答（R5）
     out_of_corpus = re.search(r"(20\d{2})", question)
-    if out_of_corpus and int(out_of_corpus.group(1)) > _CORPUS_LAST_YEAR:
+    period_probe = normalize_period(question)
+    year = int(out_of_corpus.group(1)) if out_of_corpus else 0
+    if year > _CORPUS_LAST_YEAR or period_probe in ("2025Q3", "2025Q4"):
         result.update(intent="refuse", short_circuit=True,
-                      reason=f"语料截止于 2025 年 5 月，不含 {out_of_corpus.group(1)} 年及以后期间数据，无法回答也不做估算。")
+                      reason=f"语料截止于 2025 年 5 月，不含该期间（{period_probe or year}）数据，无法回答也不做估算。")
         return result
 
     # 2. 投资建议类 → refuse
@@ -60,6 +64,8 @@ def parse_intent(question: str) -> dict:
         result["intent"] = "compare"
         if result["period"] is None:
             result["period"] = "2025A"   # 盈利预测对比默认年度
+        if result["metric"] is None:
+            result["metric"] = "归母净利"  # 机构预测对比默认指标
         return result
 
     # 5. 指标 + 期间齐备 → lookup；否则 explain（走全文检索）

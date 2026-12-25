@@ -20,7 +20,7 @@ DS_MODEL = os.getenv("RAG_DS_MODEL", "deepseek-chat")
 
 # 本地模型（BGE-M3 embedding + bge-reranker 重排）
 EMBED_MODEL = os.getenv("RAG_EMBED_MODEL", "BAAI/bge-m3")
-RERANK_MODEL = os.getenv("RAG_RERANK_MODEL", "BAAI/bge-reranker-base")
+RERANK_MODEL = os.getenv("RAG_RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
 
 # 切块参数（技术 Spec 4.2）
 CHUNK_TARGET = 500   # 目标 tokens

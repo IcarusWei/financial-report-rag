@@ -60,6 +60,8 @@ def build_document(conn, pdf_path: str, embedder, parsed: dict = None) -> dict:
 def main():
     ap = argparse.ArgumentParser(description="财报 RAG 离线建库")
     ap.add_argument("--data", default=str(DATA_DIR), help="PDF 语料目录")
+    ap.add_argument("--no-embed", action="store_true",
+                    help="跳过向量化（BM25 召回先行；向量可后用 scripts/backfill_embeddings.py 回填）")
     args = ap.parse_args()
 
     import glob
@@ -68,9 +70,9 @@ def main():
         print(f"目录 {args.data} 下没有 PDF", file=sys.stderr)
         return
 
-    # embedding 懒加载：模型不可用时仍可建库（向量路降级）
+    # embedding 懒加载：模型不可用或 --no-embed 时仍可建库（向量路降级/后补）
     from rag.ingest.embed import Embedder
-    embedder = Embedder()
+    embedder = None if args.no_embed else Embedder()
 
     # curated facts（人工核验引用，自动定位页码）
     from rag.ingest.seed_facts import CURATED_DOCS, build_curated_facts

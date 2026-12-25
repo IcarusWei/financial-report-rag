@@ -1,0 +1,14 @@
+{
+  "value": 1.0,
+  "dual_standard": 0.9524,
+  "conflict": 0.8667,
+  "refusal": 1.0,
+  "pass": {
+    "value": true,
+    "dual_standard": true,
+    "conflict": true,
+    "refusal": true
+  },
+  "n": 105,
+  "elapsed_sec": 538.5
+}

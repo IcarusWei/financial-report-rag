@@ -95,7 +95,13 @@ def build_default() -> FastAPI:
 
 
 class _PgRetriever:
-    """检索适配器：hybrid_recall + 重排，供编排器调用。"""
+    """检索适配器：hybrid_recall + 重排，供编排器调用。
+
+    RAG_RERANK_ENABLED=0 可关闭重排（CPU 慢机降级路径，走 RRF 原序）；
+    重排调用带超时护栏，超时自动降级（对应 TDD 6 降级表）。
+    """
+
+    RERANK_TIMEOUT_SEC = 60
 
     def __init__(self, chunk_store, hybrid_fn):
         self._chunks = chunk_store
@@ -103,11 +109,24 @@ class _PgRetriever:
         self._reranker = None
 
     def retrieve(self, question: str, top_k: int = 8):
+        import os
         from rag.retrieve.rerank import rerank
         fused = self._hybrid(question, self._chunks, self._chunks, top_k=30)
         if not fused:
             return []
-        return rerank(question, fused, model=self._get_reranker(), top_k=top_k)
+        model = None
+        if os.getenv("RAG_RERANK_ENABLED", "0") == "1":
+            model = self._get_reranker()
+        if model is None:
+            return rerank(question, fused, model=None, top_k=top_k)
+        # 带超时护栏执行重排
+        from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutTimeout
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            fut = pool.submit(rerank, question, fused, model, top_k)
+            try:
+                return fut.result(timeout=self.RERANK_TIMEOUT_SEC)
+            except FutTimeout:
+                return rerank(question, fused, model=None, top_k=top_k)  # 降级 RRF 原序
 
     def _get_reranker(self):
         # 懒加载本地重排模型；不可用时 None（降级 RRF 原序）

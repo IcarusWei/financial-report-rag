@@ -57,17 +57,36 @@ class Orchestrator:
 
         # ── 步骤 6：差异检测（生成前完成）──
         conflicts = []
-        if intent.get("metric") and intent.get("period"):
-            m, p = intent["metric"], intent["period"]
-            # 指引类 fact 的 metric 形如"毛利率指引下限"，一并纳入
+        matched_facts = []
+        if intent.get("metric"):
+            m, p = intent["metric"], intent.get("period")
+            # 指引类 fact 的 metric 形如"毛利率指引下限"，一并纳入；
+            # 期间缺失时（explain 降级）按指标跨期间聚合
             rows = [f for f in self.facts
-                    if f.get("period") == p
+                    if (p is None or f.get("period") == p)
                     and (f.get("metric") == m or f.get("metric", "").startswith(m + "指引"))]
+            # 去重（同指标/期间/值/文档只留一条），按采信优先级排序：
+            # 公司公告 > 纪要 > 研报（R7 采信顺序），保证前 N 条是一手与高置信事实
+            seen, uniq = set(), []
+            for f in sorted(rows, key=lambda x: -{"annual_report": 3.0, "minutes": 2.5,
+                                                  "research_note": 1.0}.get(x.get("doc_type"), 1.0)):
+                key = (f.get("metric"), f.get("period"), f.get("value"),
+                       f.get("standard"), f.get("currency"), f.get("doc_id"))
+                if key not in seen:
+                    seen.add(key)
+                    uniq.append(f)
+            matched_facts = uniq
             conflicts = conflict_detect(rows)
 
         # ── 步骤 7：受约束生成 ──
-        blocks = [{"doc_id": c["doc_id"], "page_no": c["page_no"],
-                   "text": c.get("text", "")} for c in evidence]
+        # facts 作为一等证据注入（带 doc_id/page_no/quote，可被闸门回查）
+        blocks = [{"doc_id": f["doc_id"], "page_no": f["page_no"],
+                   "text": (f"[fact] {f['metric']}={f['value']}{f.get('unit') or ''}"
+                            f"（{f.get('period')}，{f.get('standard')}/{f.get('currency')}）"
+                            f"原文：{f.get('quote', '')}")}
+                  for f in matched_facts[:16]]
+        blocks += [{"doc_id": c["doc_id"], "page_no": c["page_no"],
+                    "text": c.get("text", "")} for c in evidence]
         result = self.generator.generate(intent.get("metric") or question,
                                          blocks, conflicts)
         evidence_view = self._evidence_view(evidence)
@@ -79,7 +98,8 @@ class Orchestrator:
                                         self.pages, self.facts)
 
         return {"answer": result.get("answer", ""), "claims": claims,
-                "conflicts": result.get("conflicts") or conflicts,
+                # 规范差异判定（facts 计算所得）优先于生成器自述，保证 R7 类型规范
+                "conflicts": conflicts or result.get("conflicts") or [],
                 "refusal": result.get("refusal"), "confidence": result.get("confidence"),
                 "verified": verified, "evidence": evidence_view}
 
