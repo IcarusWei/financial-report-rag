@@ -22,3 +22,6 @@ source_datas/*.pdf
 eval_out/*
 !eval_out/report.summary.json
 *.log
+
+# 本地学习文档（不入库）
+docs/项目深度分析.md
